@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Aixcut** is an all-in-one AI video editing plugin for **Google Antigravity**, connecting Antigravity to **Aixcut Studio** via remote Streamable HTTP MCP and 17 specialized editing skills (talking-head fine cuts, livestream clips, e-commerce feed ads, TV commercials, batch matrix production, captions, dubbing, visual effects, and project export).
+**Aixcut** is an all-in-one AI video editing plugin for **Google Antigravity**, connecting Antigravity to **Aixcut Studio** via remote Streamable HTTP MCP and 18 specialized editing skills (talking-head fine cuts, livestream clips, e-commerce feed ads, TV commercials, batch matrix production, captions, dubbing, visual effects, and project export).
 
 ---
 
@@ -46,20 +46,20 @@ Antigravity-plugin/
 │   └── logo.svg         # Plugin icon
 ├── rules/
 │   └── AGENTS.md        # Always-on Antigravity orchestration rules
-├── skills/              # 17 progressive-disclosure Aixcut editing skills
+├── skills/              # 18 progressive-disclosure Aixcut editing skills
 ├── references/core/     # Shared orchestration, quality gates & workflow policies
 ├── INSTALL.md           # AI-executable installation guide
 ├── scripts/             # Validation & release packaging scripts (dev-only)
 └── tests/               # Automated compliance & anti-leakage tests
 ```
 
-## 内置技能 / Bundled Skills (17)
+## 内置技能 / Bundled Skills (18)
 
 | Category | Skills |
 | :--- | :--- |
 | **Core & Host** | `aixcut-basics`, `aixcut-host`, `aixcut-projects`, `aixcut-known-errors` |
 | **Editing & Scenarios** | `aixcut-timeline-editing`, `aixcut-talking-head`, `aixcut-scenarios`, `aixcut-video-assembly` |
-| **Audio, Captions & VFX** | `aixcut-captions`, `aixcut-voice`, `aixcut-visual-effects`, `aixcut-generation`, `aixcut-documents` |
+| **Audio, Captions & VFX** | `aixcut-creator`, `aixcut-captions`, `aixcut-voice`, `aixcut-visual-effects`, `aixcut-generation`, `aixcut-documents` |
 | **Verification & Delivery** | `aixcut-verification`, `aixcut-export`, `aixcut-login`, `aixcut-mcp-logout` |
 
 ---
@@ -80,4 +80,4 @@ This repository strictly follows Google Antigravity's native plugin specificatio
 - `plugin.json` contains only official Antigravity manifest keys (`name`, `displayName`, `description`, `version`, `author`, `homepage`, `repository`, `logo`, `suggestedPrompts`).
 - `mcp_config.json` uses native Streamable HTTP (`url`) with zero custom wrapper scripts or local loopback servers.
 - `rules/AGENTS.md` uses plain Markdown without frontmatter.
-- All 17 `skills/*/SKILL.md` files declare valid YAML frontmatter (`name` + `description`) and pass automated zero-leakage validation.
+- All 18 `skills/*/SKILL.md` files declare valid YAML frontmatter (`name` + `description`) and pass automated zero-leakage validation.

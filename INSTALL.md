@@ -58,7 +58,7 @@ Verify that all required runtime files exist under `~/.gemini/config/plugins/aix
 - `mcp_config.json` (valid JSON with `mcpServers.aixcut.url`)
 - `assets/logo.svg`
 - `rules/AGENTS.md`
-- `skills/` (17 skill directories, each containing `SKILL.md`)
+- `skills/` (18 skill directories, each containing `SKILL.md`)
 - `references/core/`
 
 ## Step 4: Guide the User to Finish Setup
