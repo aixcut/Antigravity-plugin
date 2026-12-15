@@ -7,7 +7,7 @@ You have the **Aixcut** plugin enabled for AI video editing in **Aixcut Studio**
 1. **Load Skills on Demand**:
    - Load `aixcut-basics` as the mandatory entry for every Aixcut editing workflow.
    - Load `aixcut-host` for Antigravity-specific OAuth, browser handoff, local-media upload, and export conventions.
-   - Load specialist skills only when needed: `aixcut-projects`, `aixcut-timeline-editing`, `aixcut-captions`, `aixcut-voice`, `aixcut-visual-effects`, `aixcut-generation`, `aixcut-talking-head`, `aixcut-scenarios`, `aixcut-video-assembly`, `aixcut-verification`, `aixcut-export`, `aixcut-documents`, `aixcut-known-errors`, `aixcut-login`, `aixcut-mcp-logout`.
+   - Load specialist skills only when needed: `aixcut-creator`, `aixcut-projects`, `aixcut-timeline-editing`, `aixcut-captions`, `aixcut-voice`, `aixcut-visual-effects`, `aixcut-generation`, `aixcut-talking-head`, `aixcut-scenarios`, `aixcut-video-assembly`, `aixcut-verification`, `aixcut-export`, `aixcut-documents`, `aixcut-known-errors`, `aixcut-login`, `aixcut-mcp-logout`.
 2. **Read Before Write**:
    - Always inspect the target project, timeline, sources, and revision (`aixcut_read`) before mutating the timeline.
    - Use fresh `expected_revision` and deterministic `idempotency_key` values on mutations; never fabricate IDs or timestamps.

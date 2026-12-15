@@ -21,6 +21,7 @@ export const ALLOWED_PLUGIN_KEYS = new Set([
 export const EXPECTED_SKILLS = [
   "aixcut-basics",
   "aixcut-captions",
+  "aixcut-creator",
   "aixcut-documents",
   "aixcut-export",
   "aixcut-generation",

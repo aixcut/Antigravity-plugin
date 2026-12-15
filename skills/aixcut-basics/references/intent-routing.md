@@ -4,9 +4,12 @@ Use this reference after `aixcut-basics` and before selecting a Tool. Inspect ex
 
 ## Choose one route
 
+只分析时不写入。静音检测走 `aixcut-talking-head`，节拍与镜头检测走 `aixcut-video-assembly`。
+
 | Route | Use when | Main Skill |
 | --- | --- | --- |
 | `inspect_only` | The user asks what exists, why export is blocked, or wants a read-only review | `aixcut-verification` |
+| `creator` | 抠像、换背景、数字人、项目记忆、定时任务。先确认所需 MCP 动作可用，付费生成先报价并取得确认 | `aixcut-creator` |
 | `mechanical` | The requested operation is exact and reversible without creative judgment | The owning domain Skill |
 | `local_edit` | The request changes a local visual, audio, layout, effect, or text decision | `aixcut-timeline-editing` or `aixcut-visual-effects` |
 | `talking_head` | Spoken content determines the cut, order, or pacing | `aixcut-talking-head` |
@@ -15,6 +18,8 @@ Use this reference after `aixcut-basics` and before selecting a Tool. Inspect ex
 
 Select exactly one main route. A specialist Skill used inside that route is not a second main workflow.
 
+For new narration, commentary, dialogue, sound effects, ambience, video dialogue translation, or stem separation, load `aixcut-generation` before calling generation tools. Use `aixcut-voice` for an existing Project voice draft, explicitly requested traditional TTS, or a TTS fallback the user accepts. Edit existing speech with `aixcut-talking-head` and use `kind="music"` for a separate music track.
+
 ## Route and PlanContext
 
 Route is a Skill concept. `plan_context.mode` is a server contract and accepts only `mechanical`, `local_edit`, or `full_assembly`.
@@ -22,6 +27,7 @@ Route is a Skill concept. `plan_context.mode` is a server contract and accepts o
 | Route | `plan_context.mode` |
 | --- | --- |
 | `inspect_only` | No write |
+| `creator` | 仅在编辑时间轴时按 `focused_task` 选择模式，勿将 creator 作为模式传入 |
 | `mechanical` | `mechanical` |
 | `local_edit` / `focused_task` | `mechanical` for exact mechanical actions; `local_edit` when creative judgment is present |
 | `talking_head` | `mechanical` for filler/pause cleanup; `local_edit` or `full_assembly` for semantic changes or downstream packaging |

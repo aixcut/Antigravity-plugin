@@ -10,7 +10,7 @@ import { buildPackages } from "../scripts/package-antigravity.mjs";
 test("repository passes full Antigravity plugin specification validation", () => {
   const result = validatePlugin(REPO_ROOT);
   assert.equal(result.ok, true, `Validation errors:\n${result.errors.join("\n")}`);
-  assert.equal(result.skillCount, 17);
+  assert.equal(result.skillCount, 18);
 });
 
 test("plugin.json uses strictly supported Antigravity manifest fields", () => {
@@ -45,6 +45,16 @@ test("packager produces clean, self-audited Global (.com) and China (.cn) ZIP bu
     const cnPkg = built.find((b) => b.variant === "cn");
     assert.ok(comPkg);
     assert.ok(cnPkg);
+    for (const pkg of built) {
+      const read = file => execFileSync("unzip", ["-p", pkg.zipPath, file], { encoding: "utf8" });
+      const creator = read("skills/aixcut-creator/SKILL.md");
+      for (const action of ["aixcut_creator", "person-cutout", "kind=cutout", "digital_human", "memory_save", "schedule_activate"]) {
+        assert.ok(creator.includes(action), action);
+      }
+      assert.match(read("skills/aixcut-basics/references/intent-routing.md"), /aixcut-creator/);
+      assert.match(read("skills/aixcut-talking-head/SKILL.md"), /analyze_source.*silence/);
+      assert.match(read("skills/aixcut-video-assembly/SKILL.md"), /analyze_source.*beats.*scene_cuts/);
+    }
 
     const comMcp = JSON.parse(execFileSync("unzip", ["-p", comPkg.zipPath, "mcp_config.json"], { encoding: "utf8" }));
     assert.equal(comMcp.mcpServers.aixcut.url, "https://web.aixcut.com/mcp");
