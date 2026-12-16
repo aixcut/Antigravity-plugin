@@ -5,7 +5,7 @@ description: "Mandatory entry for every Aixcut task: context, intent routing, re
 
 # Aixcut MCP Basics
 
-素材筛选用 `sources.query`、`media_type`。
+筛选素材用 `aixcut_read(view="sources")`，按需传顶层 `query`（标题子串）和 `media_type`，不要嵌套在 sources 下。只分析时不写入。
 
 Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Select one main workflow with [intent routing](references/intent-routing.md); load specialist Skills only at their owned stages.
 

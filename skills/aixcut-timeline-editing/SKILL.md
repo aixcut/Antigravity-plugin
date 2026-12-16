@@ -126,7 +126,7 @@ Only add BGM/music when it is explicitly enabled, requested, or confirmed. When 
 
 ## Local media
 
-In Antigravity, never start a local HTTP bridge for local media. Prefer `aixcut_frontend(action="prompt_add_material")` (or `aixcut_upload_link`) so the user selects files in the Project page; only use direct `aixcut_media(action="prepare_upload")` when the user explicitly provides local file paths and asks you to upload them.
+In Antigravity, never start a local HTTP bridge for local media. Prefer `aixcut_frontend(action="prompt_add_material")` (or `aixcut_upload_link`) so the user selects files in the Project page; only use direct `aixcut_media(action="prepare_upload")` when the user explicitly provides local file paths and asks you to upload them. For direct uploads, pass the file SHA-256 as `source_fingerprint`. If `duplicate=true`, reuse `media_id` and skip both PUT and `complete_upload`. Otherwise require a nonempty `upload_url`, `session_id` and `file_id` before continuing.
 
 ### User-selected Project upload
 
