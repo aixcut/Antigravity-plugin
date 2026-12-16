@@ -17,7 +17,7 @@ test("plugin.json uses strictly supported Antigravity manifest fields", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "plugin.json"), "utf8"));
   assert.equal(manifest.name, "aixcut");
   assert.equal(manifest.displayName, "Aixcut");
-  assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.version, "1.1.0");
   assert.equal(manifest.logo, "assets/logo.svg");
   assert.equal(manifest.suggestedPrompts.length, 3);
   assert.equal("$schema" in manifest, false);
