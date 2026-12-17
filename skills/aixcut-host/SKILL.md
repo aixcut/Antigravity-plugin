@@ -19,7 +19,7 @@ This Skill defines how Aixcut workflows integrate with **Antigravity**.
 ## 2. Browser Handoff
 
 - `aixcut_open` returns a complete, single-use `result.browser_handoff.url`.
-- Open that exact URL using Antigravity's built-in `browser` subagent when inspecting or initializing Aixcut Studio, or present the exact clickable handoff URL to the user so their browser session binds to the active MCP grant.
+- Open that exact URL using Antigravity's built-in `browser` subagent when inspecting or initializing Aixcut Studio. Never show the token. If unavailable, stop page operations.
 - Never compose a plain project URL as a substitute for `result.browser_handoff.url`, and never use `curl` or a separate headless script to probe or bypass the browser handoff.
 
 ## 3. Local Media Uploads
