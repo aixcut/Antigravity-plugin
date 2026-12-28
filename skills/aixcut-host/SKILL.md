@@ -39,4 +39,4 @@ This Skill defines how Aixcut workflows integrate with **Antigravity**.
 
 - Browser rendering (`aixcut_frontend(action="export_timeline")`) is usable only when the target Project page is online (`page_status`) and its `capabilities` include `export_timeline`.
 - Browser export success means the download was dispatched; report `delivery.state` and `file_verified=false` unless a verified local path is confirmed.
-- Server-side headless render (`aixcut_export`) produces a downloadable artifact URL once the job reaches terminal success; verify status before delivering.
+- Server-side headless render (`aixcut_export`) is currently disabled; always export via the online Project page using `aixcut_frontend(action="export_timeline")`.
